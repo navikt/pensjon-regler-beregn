@@ -15,7 +15,7 @@
   "dependencies": {
     "@hookstate/core": "^4.0.2",
     "@navikt/aksel-icons": "^8.23.1",
-    "@navikt/ds-css": "^8.23.1",
+    "@navikt/ds-css": "^8.23.2",
     "@navikt/ds-react": "^8.23.1",
     "@pensjon/domain": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
@@ -26,7 +26,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.3.1",
     "react-resizable-panels": "^4.24.1",
-    "react-router-dom": "^7.18.6"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -36,7 +36,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitejs/plugin-react-swc": "^4.3.3",
     "esbuild": "^0.28.2",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
