@@ -99,11 +99,16 @@ export interface GuiModel {
     metadata: GuiModelMetadata;
 }
 
+export interface PersonMetadata {
+    rolle?: string;
+    id: number;
+}
+
 export interface LogResponseMetadata {
     className: string;
     endpoint: string;
     cluster: string;
-    penPersonId?: string;
+    personer?: PersonMetadata[];
     virk: string;
     satsTabell?: string;
     kontrollOk?: boolean;

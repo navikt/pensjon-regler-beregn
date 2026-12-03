@@ -203,7 +203,7 @@ const mockLogMetadata = (id: string) => {
         return {
             className: `no.nav.pensjon.regler.domain.api.request.${fixture.service}Request`,
             endpoint: `/api/${lowerFirst(fixture.service)}`,
-            penPersonId: "6850113",
+            personer: [{rolle: "SOKER", id: 6850113}, {rolle: "EKTEF", id: -2}],
             saksId: "25106433",
             virk: fixture.virk,
             satsTabell: "PROD_20260904",
@@ -214,7 +214,7 @@ const mockLogMetadata = (id: string) => {
             ? "no.nav.pensjon.regler.domain.api.request.RevurderingAlderspensjon2016Request"
             : "no.nav.pensjon.regler.domain.api.request.BeregnAlderspensjon2011ForsteUttakRequest",
         endpoint: id === "feil" ? "/api/revurderingAlderspensjon2016" : "/api/beregnAlderspensjon2011ForsteUttak",
-        penPersonId: "22948167",
+        personer: [{rolle: "SOKER", id: 22948167}],
         saksId: "25106433",
         virk: "2025-04-01",
         satsTabell: "SATS_2024_05",
