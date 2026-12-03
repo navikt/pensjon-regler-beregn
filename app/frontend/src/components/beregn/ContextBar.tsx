@@ -20,6 +20,10 @@ interface ContextBarProps {
 // Vis bare datodelen i ISO-format (YYYY-MM-DD), som i tabellene fra pensjon-regler.
 const formatVirk = (virk?: string) => virk?.match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? virk;
 
+// Personene som tekst, f.eks. "SOKER: 123, EKTEF: -2".
+const formatPersoner = (metadata: Partial<LogResponseMetadata>) =>
+    metadata.personer?.map((p) => p.rolle ? `${p.rolle}: ${p.id}` : String(p.id)).join(", ");
+
 const StatusTag = ({status}: { status: BeregnStatus }) => {
     switch (status) {
         case "running":
@@ -33,12 +37,12 @@ const StatusTag = ({status}: { status: BeregnStatus }) => {
     }
 };
 
-const MetaItem = ({label, value, copy}: { label: string; value?: string; copy?: boolean }) => (
+const MetaItem = ({label, value, copy, copyText = value}: { label: string; value?: string; copy?: boolean; copyText?: string }) => (
     <div className="context-meta-item">
         <dt>{label}</dt>
         <dd>
             <span className={copy ? "mono" : undefined}>{value || "–"}</span>
-            {copy && value && <CopyButton size="xsmall" copyText={value} title={`Kopier ${label}`}/>}
+            {copy && copyText && <CopyButton size="xsmall" copyText={copyText} title={`Kopier ${label}`}/>}
         </dd>
     </div>
 );
@@ -84,7 +88,8 @@ const ContextBar: React.FC<ContextBarProps> = ({
             <dl className="context-meta">
                 <MetaItem label="Tjeneste" value={metadata.endpoint?.replace(/^\/api\//, "")}/>
                 <MetaItem label="Sak ID" value={metadata.saksId} copy/>
-                <MetaItem label="PEN person ID" value={metadata.penPersonId} copy/>
+                <MetaItem label="PEN person ID" value={formatPersoner(metadata)} copy
+                          copyText={metadata.personer?.[0]?.id.toString()}/>
                 <MetaItem label="Virk" value={formatVirk(metadata.virk)}/>
             </dl>
         </section>
