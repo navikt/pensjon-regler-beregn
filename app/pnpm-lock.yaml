@@ -23,8 +23,8 @@ importers:
         version: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@rollup/rollup-linux-x64-gnu':
-        specifier: 4.69.0
-        version: 4.69.0
+        specifier: 4.69.1
+        version: 4.69.1
 
   bff:
     dependencies:
@@ -706,8 +706,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@rollup/rollup-linux-x64-gnu@4.69.0':
-    resolution: {integrity: sha512-Y1be0IFy5Bsr8wz66HxGfqe9gjnoy8/ha7a5KMBNlIWdrV8wLB+afVUgOQfEGPCIPuoCataDmBze7x+32Pkipg==}
+  '@rollup/rollup-linux-x64-gnu@4.69.1':
+    resolution: {integrity: sha512-Kbm4FoPozFvVHKMXzvgorwSMy7wdA2mDY/dk3gsoHNxmNz9cslSmxf1V3KgvT99v62MNOqUYS+3ospRZ2l+hoA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -2807,7 +2807,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@rollup/rollup-linux-x64-gnu@4.69.0':
+  '@rollup/rollup-linux-x64-gnu@4.69.1':
     optional: true
 
   '@so-ric/colorspace@1.1.6':
