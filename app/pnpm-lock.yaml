@@ -72,8 +72,8 @@ importers:
   frontend:
     dependencies:
       '@hookstate/core':
-        specifier: ^4.0.2
-        version: 4.0.2(react@19.3.1)
+        specifier: ^4.3.2
+        version: 4.3.2(react@19.3.1)
       '@navikt/aksel-icons':
         specifier: ^8.24.0
         version: 8.24.0
@@ -495,8 +495,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hookstate/core@4.0.2':
-    resolution: {integrity: sha512-DTyb4fKk8GCwKFCVoF/2v1qnvs9rEB2Rc9ZH5eh1LRNemUVnC41Vuy6d8UGqQSA0PIUk3DRPzlOA0QQKONpSmQ==}
+  '@hookstate/core@4.3.2':
+    resolution: {integrity: sha512-q6twZ+BMQcLj8030tKJPS8VgXgcDzxazlH86MaVpqahK7QntgM7iZfiCnerynAc7rUOd1//GUg+05ALOjbgg+g==}
     peerDependencies:
       react: 19.3.1
 
@@ -576,6 +576,9 @@ packages:
       '@types/react': ^17.0.30 || ^18 || ^19
       react: 19.3.1
       react-dom: 19.3.1
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@navikt/ds-tokens@8.24.0':
     resolution: {integrity: sha512-s5rMY2WdKXp/gxv/9sQ3gX/wqie+hDCXK+86xcxSf4+L9Drjk54AX0vCiI0ygl2yPPf6wsP4O8hd1Exo1ARwqA==, tarball: https://npm.pkg.github.com/download/@navikt/ds-tokens/8.24.0/d4575dcb12694992fce622d5a53dbb60171be03c}
@@ -2637,7 +2640,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hookstate/core@4.0.2(react@19.3.1)':
+  '@hookstate/core@4.3.2(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
@@ -2727,11 +2730,12 @@ snapshots:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@navikt/aksel-icons': 8.24.0
       '@navikt/ds-tokens': 8.24.0
-      '@types/react': 19.3.3
       date-fns: 4.4.0
       react: 19.3.1
       react-day-picker: 10.0.2(@types/react@19.3.3)(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
 
   '@navikt/ds-tokens@8.24.0': {}
 

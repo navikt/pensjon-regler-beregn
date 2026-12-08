@@ -13,7 +13,7 @@
     "asciidoc": "node src/doc/doc.js"
   },
   "dependencies": {
-    "@hookstate/core": "^4.0.2",
+    "@hookstate/core": "^4.3.2",
     "@navikt/aksel-icons": "^8.24.0",
     "@navikt/ds-css": "^8.24.0",
     "@navikt/ds-react": "^8.24.0",
