@@ -13,7 +13,7 @@
     "asciidoc": "node src/doc/doc.js"
   },
   "dependencies": {
-    "@hookstate/core": "^4.0.2",
+    "@hookstate/core": "^4.3.2",
     "@navikt/aksel-icons": "^8.24.0",
     "@navikt/ds-css": "^8.24.0",
     "@navikt/ds-react": "^8.24.0",
@@ -21,7 +21,7 @@
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-query-devtools": "^5.108.4",
     "asciidoctor": "^4.3.0",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.8",
     "react-dom": "^19.3.1",
@@ -42,6 +42,6 @@
     "globals": "^17.15.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   }
 }

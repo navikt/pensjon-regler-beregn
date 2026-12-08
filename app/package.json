@@ -10,12 +10,12 @@
     "local": "NODE_ENV=prod-gcp dotenv -e app/bff/.env.prod-gcp -- node bff/dist/server.js"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "dotenv-cli": "^11.1.0",
     "react-dom": "19.3.1"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.69.2"
+    "@rollup/rollup-linux-x64-gnu": "4.70.0"
   },
   "pnpm": {
     "overrides": {
