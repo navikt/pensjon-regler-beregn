@@ -20,7 +20,7 @@
     "@pensjon/domain": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-query-devtools": "^5.108.6",
-    "asciidoctor": "^4.3.0",
+    "asciidoctor": "^4.4.0",
     "axios": "^1.22.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.8",
