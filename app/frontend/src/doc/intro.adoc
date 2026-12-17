@@ -1,3 +1,10 @@
-Applikasjonen *Beregn Pensjon* viser grunnlag og beregningsresultat for pensjon.
+Applikasjonen *Beregn pensjon* viser grunnlaget og resultatet for en beregning i pensjon-regler. Du velger et logginnslag i *pensjon-regler-logviewer*, og Beregn pensjon kjører beregningen på nytt og viser grunnlag og resultat side om side.
 
-TIP: Applikasjonen er under utvikling og vi vil gjerne høre hvordan vi kan forbedre den. Besøk oss på vår slack-kanal https://nav-it.slack.com/archives/CDWRP7S4B[#pensjon-regler].
+[cols="1,2,2",options="header"]
+|===
+| | Test (dev) | Produksjon
+| Logviewer | https://pensjon-regler-logviewer-app-dev.intern.dev.nav.no | https://pensjon-regler-logviewer-app-prod.intern.nav.no
+| Beregn pensjon | https://pensjon-regler-beregn-dev.intern.dev.nav.no | https://pensjon-regler-beregn-prod.intern.nav.no
+|===
+
+TIP: Vi vil gjerne høre hvordan vi kan gjøre applikasjonen bedre. Ta kontakt i Slack-kanalen https://nav-it.slack.com/archives/CDWRP7S4B[#pensjon-regler].

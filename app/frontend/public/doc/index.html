@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.20">
-<title>Beregn Pensjon</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<meta name="generator" content="Asciidoctor.js 4.1.1">
+<title>Beregn pensjon – bruksanvisning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
 /* Uncomment the following line when using as a custom stylesheet */
-/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"; */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700"; */
 html{font-family:sans-serif;-webkit-text-size-adjust:100%}
 a{background:none}
 a:focus{outline:thin dotted}
@@ -80,7 +80,7 @@ hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em
 em,i{font-style:italic;line-height:inherit}
 strong,b{font-weight:bold;line-height:inherit}
 small{font-size:60%;line-height:inherit}
-code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+code{font-family:"Noto Sans Mono","Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
 ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
 ul,ol{margin-left:1.5em}
 ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
@@ -94,10 +94,10 @@ dl dd{margin-bottom:1.25em}
 blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
 blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
 @media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
-h1{font-size:2.75em}
-h2{font-size:2.3125em}
-h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
-h4{font-size:1.4375em}}
+  h1{font-size:2.75em}
+  h2{font-size:2.3125em}
+  h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+  h4{font-size:1.4375em}}
 table{background:#fff;margin-bottom:1.25em;border:1px solid #dedede;word-wrap:normal}
 table thead,table tfoot{background:#f7f8f7}
 table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
@@ -114,14 +114,13 @@ h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title str
 :not(pre).nowrap{white-space:nowrap}
 :not(pre).pre-wrap{white-space:pre-wrap}
 :not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
-pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
+pre{color:rgba(0,0,0,.9);font-family:"Noto Sans Mono","Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
 pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
-pre>code{display:block}
 pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
 em em{font-style:normal}
 strong strong{font-weight:400}
 .keyseq{color:rgba(51,51,51,.8)}
-kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+kbd{font-family:"Noto Sans Mono","Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
 .keyseq kbd:first-child{margin-left:0}
 .keyseq kbd:last-child{margin-right:0}
 .menuseq,.menuref{color:#000}
@@ -140,7 +139,7 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #content::before{content:none}
 #header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
 #header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
-#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
 #header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
 #header .details span:first-child{margin-left:-.125em}
 #header .details span.email a{color:rgba(0,0,0,.85)}
@@ -161,20 +160,21 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #toc a:active{text-decoration:underline}
 #toctitle{color:#7a2518;font-size:1.2em}
 @media screen and (min-width:768px){#toctitle{font-size:1.375em}
-body.toc2{padding-left:15em;padding-right:0}
-#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
-#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
-#toc.toc2>ul{font-size:.9em;margin-bottom:0}
-#toc.toc2 ul ul{margin-left:0;padding-left:1em}
-#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
-body.toc2.toc-right{padding-left:0;padding-right:15em}
-body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+  body.toc2{padding-left:15em;padding-right:0}
+  body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+  #toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+  #toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+  #toc.toc2>ul{font-size:.9em;margin-bottom:0}
+  #toc.toc2 ul ul{margin-left:0;padding-left:1em}
+  #toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+  body.toc2.toc-right{padding-left:0;padding-right:15em}
+  body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
 @media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
-#toc.toc2{width:20em}
-#toc.toc2 #toctitle{font-size:1.375em}
-#toc.toc2>ul{font-size:.95em}
-#toc.toc2 ul ul{padding-left:1.25em}
-body.toc2.toc-right{padding-left:0;padding-right:20em}}
+  #toc.toc2{width:20em}
+  #toc.toc2 #toctitle{font-size:1.375em}
+  #toc.toc2>ul{font-size:.95em}
+  #toc.toc2 ul ul{padding-left:1.25em}
+  body.toc2.toc-right{padding-left:0;padding-right:20em}}
 #content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
 #content #toc>:first-child{margin-top:0}
 #content #toc>:last-child{margin-bottom:0}
@@ -183,7 +183,7 @@ body.toc2.toc-right{padding-left:0;padding-right:20em}}
 #content{margin-bottom:.625em}
 .sect1{padding-bottom:.625em}
 @media screen and (min-width:768px){#content{margin-bottom:1.25em}
-.sect1{padding-bottom:1.25em}}
+  .sect1{padding-bottom:1.25em}}
 .sect1:last-child{padding-bottom:0}
 .sect1+.sect1{border-top:1px solid #e7e7e9}
 #content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
@@ -218,6 +218,7 @@ table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
 .literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
 .literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
 .listingblock>.content{position:relative}
+.listingblock pre>code{display:block}
 .listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
 .listingblock:hover code[data-lang]::before{display:block}
 .listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
@@ -327,13 +328,14 @@ a.image{text-decoration:none;display:inline-block}
 a.image object{pointer-events:none}
 sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
 sup.footnote a,sup.footnoteref a{text-decoration:none}
-sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
 #footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
 #footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
 #footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
 #footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
 #footnotes .footnote:last-of-type{margin-bottom:0}
 #content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.page-break{display:none}
 div.unbreakable{page-break-inside:avoid}
 .big{font-size:larger}
 .small{font-size:smaller}
@@ -397,55 +399,69 @@ p{margin-bottom:1.25rem}
 .print-only{display:none!important}
 @page{margin:1.25cm .75cm}
 @media print{*{box-shadow:none!important;text-shadow:none!important}
-html{font-size:80%}
-a{color:inherit!important;text-decoration:underline!important}
-a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
-a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
-abbr[title]{border-bottom:1px dotted}
-abbr[title]::after{content:" (" attr(title) ")"}
-pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
-thead{display:table-header-group}
-svg{max-width:100%}
-p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
-h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
-#header,#content,#footnotes,#footer{max-width:none}
-#toc,.sidebarblock,.exampleblock>.content{background:none!important}
-#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
-body.book #header{text-align:center}
-body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
-body.book #header .details{border:0!important;display:block;padding:0!important}
-body.book #header .details span:first-child{margin-left:0!important}
-body.book #header .details br{display:block}
-body.book #header .details br+span::before{content:none!important}
-body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
-body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
-.listingblock code[data-lang]::before{display:block}
-#footer{padding:0 .9375em}
-.hide-on-print{display:none!important}
-.print-only{display:block!important}
-.hide-for-print{display:none!important}
-.show-for-print{display:inherit!important}}
+  html{font-size:80%}
+  a{color:inherit!important;text-decoration:underline!important}
+  a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+  a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+  abbr[title]{border-bottom:1px dotted}
+  abbr[title]::after{content:" (" attr(title) ")"}
+  pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+  div.page-break{display:block;page-break-after:always}
+  thead{display:table-header-group}
+  svg{max-width:100%}
+  p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+  h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+  #header,#content,#footnotes,#footer{max-width:none}
+  #toc,.sidebarblock,.exampleblock>.content{background:none!important}
+  #toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+  body.book #header{text-align:center}
+  body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+  body.book #header .details{border:0!important;display:block;padding:0!important}
+  body.book #header .details span:first-child{margin-left:0!important}
+  body.book #header .details br{display:block}
+  body.book #header .details br+span::before{content:none!important}
+  body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+  body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+  .listingblock code[data-lang]::before{display:block}
+  #footer{padding:0 .9375em}
+  .hide-on-print{display:none!important}
+  .print-only{display:block!important}
+  .hide-for-print{display:none!important}
+  .show-for-print{display:inherit!important}}
 @media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
-.sect1{padding:0!important}
-.sect1+.sect1{border:0}
-#footer{background:none}
-#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+  .sect1{padding:0!important}
+  .sect1+.sect1{border:0}
+  #footer{background:none}
+  #footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+#header, #content, #footnotes, #footer { max-width: 80em; }
+.imageblock img { border: 1px solid #ddd; }
+</style>
 </head>
 <body class="book toc2 toc-left">
 <div id="header">
-<h1>Beregn Pensjon</h1>
+<h1>Beregn pensjon – bruksanvisning</h1>
 <div id="toc" class="toc2">
 <div id="toctitle">Innholdsfortegnelse</div>
 <ul class="sectlevel1">
-<li><a href="#_start_fra_logviewer">1. Start fra logviewer</a>
+<li><a href="#_finn_beregningen_i_logviewer">1. Finn beregningen i logviewer</a>
 <ul class="sectlevel2">
-<li><a href="#_søkefunksjonalitet_i_logviewer">1.1. Søkefunksjonalitet i logviewer</a></li>
+<li><a href="#_filtrere_i_logviewer">1.1. Filtrere i logviewer</a></li>
 </ul>
 </li>
-<li><a href="#_kjør_beregning_av_pensjon">2. Kjør beregning av pensjon</a></li>
+<li><a href="#_åpne_en_beregning_uten_logviewer">2. Åpne en beregning uten logviewer</a></li>
+<li><a href="#_beregn_pensjon">3. Beregn pensjon</a>
+<ul class="sectlevel2">
+<li><a href="#_velge_miljø_og_sats">3.1. Velge miljø og sats</a></li>
+<li><a href="#_lese_grunnlag_og_resultat">3.2. Lese grunnlag og resultat</a></li>
+<li><a href="#_beregningstre_og_formler">3.3. Beregningstre og formler</a></li>
+<li><a href="#_regel_logg">3.4. Regel-logg</a></li>
+<li><a href="#_når_beregningen_feiler">3.5. Når beregningen feiler</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -453,84 +469,124 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Applikasjonen <strong>Beregn Pensjon</strong> viser grunnlag og beregningsresultat for pensjon.</p>
+<p>Applikasjonen <strong>Beregn pensjon</strong> viser grunnlaget og resultatet for en beregning i pensjon-regler. Du velger et logginnslag i <strong>pensjon-regler-logviewer</strong>, og Beregn pensjon kjører beregningen på nytt og viser grunnlag og resultat side om side.</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col width="20%">
+<col width="40%">
+<col width="40%">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Test (dev)</th>
+<th class="tableblock halign-left valign-top">Produksjon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logviewer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://pensjon-regler-logviewer-app-dev.intern.dev.nav.no" class="bare">https://pensjon-regler-logviewer-app-dev.intern.dev.nav.no</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://pensjon-regler-logviewer-app-prod.intern.nav.no" class="bare">https://pensjon-regler-logviewer-app-prod.intern.nav.no</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beregn pensjon</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://pensjon-regler-beregn-dev.intern.dev.nav.no" class="bare">https://pensjon-regler-beregn-dev.intern.dev.nav.no</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://pensjon-regler-beregn-prod.intern.nav.no" class="bare">https://pensjon-regler-beregn-prod.intern.nav.no</a></p></td>
+</tr>
+</tbody>
+</table>
 <div class="admonitionblock tip">
 <table>
 <tr>
 <td class="icon">
-<i class="fa icon-tip" title="Tip"></i>
+<i class="fa icon-tip" title="Tips"></i>
 </td>
 <td class="content">
-Applikasjonen er under utvikling og vi vil gjerne høre hvordan vi kan forbedre den. Besøk oss på vår slack-kanal <a href="https://nav-it.slack.com/archives/CDWRP7S4B">#pensjon-regler</a>.
+Vi vil gjerne høre hvordan vi kan gjøre applikasjonen bedre. Ta kontakt i Slack-kanalen <a href="https://nav-it.slack.com/archives/CDWRP7S4B">#pensjon-regler</a>.
 </td>
 </tr>
 </table>
 </div>
-<hr>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_start_fra_logviewer">1. Start fra logviewer</h2>
+<h2 id="_finn_beregningen_i_logviewer">1. Finn beregningen i logviewer</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Den mest vanlige måten å åpne <strong>Beregn Pensjon</strong> på er å gå inn via <a href="https://pensjon-regler-logviewer-app.dev-fss.nais.io">pensjon-regler-logviewer applikasjonen</a></p>
-</div>
-<div class="paragraph">
-<p>Her har du mulighet til å gå direkte til <strong>Beregn Pensjon</strong> med det log-innslaget du ønsker å se grunnlag og resultat for.
-Dette gjøres ved å klikke på ikonet under <em>Beregn</em>. Vinduet åpnes i ny fane.</p>
+<p>Som regel åpner du Beregn pensjon fra <strong>pensjon-regler-logviewer</strong>. Der finner du logginnslaget du vil se på, og åpner det i Beregn pensjon.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="images/logviewer.PNG" alt="logviewer">
+<img src="images/logviewer-oversikt.png" alt="Logviewer med filtre, transaksjonstabell og detaljpanel">
 </div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Filtre</strong> – Velg miljø og tidsrom, og søk på transaksjons-ID, Sak ID, PEN person ID, tjeneste eller virkningsdato. Se <a href="#_filtrere_i_logviewer">Filtrere i logviewer</a>.</p>
+</li>
+<li>
+<p><strong>Transaksjoner</strong> – Request og response fra samme kall vises på én rad. Raden er gul hvis kontrollen feilet eller HTTP-statusen ikke er 200, og rød ved feil i tjenesten (HTTP-status 500 eller høyere). Klikk på en rad for å se detaljer.</p>
+</li>
+<li>
+<p><strong>Åpne i beregn</strong> – Åpner beregningen i Beregn pensjon i en ny fane. Miljøet fra logviewer blir valgt automatisk.</p>
+</li>
+<li>
+<p><strong>Oversikt, JSON og XML</strong> – <em>Oversikt</em> viser metadata for request og response. Under <em>JSON</em> og <em>XML</em> kan du lese, kopiere og laste ned selve meldingene.</p>
+</li>
+<li>
+<p><strong>Gå til transaksjon</strong> – Lim inn en transaksjons-ID for å hoppe rett til den (hurtigtast <span class="keyseq"><kbd>⌘</kbd>+<kbd>K</kbd></span> eller <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>K</kbd></span>).</p>
+</li>
+<li>
+<p><strong>Kopier lenke</strong> – Kopierer en lenke til akkurat det du ser på nå, med filtre, tidsrom og valgt rad. Mottakeren får de samme radene, også senere.</p>
+</li>
+</ol>
 </div>
 <div class="paragraph">
-<p>Ved å gå inn på applikasjonen via denne knappen er det ikke behov for å velge miljø, da dette videreføres fra logvieweren.
-Ved behov har du også mulighet til å velge hvilken sats du vil kjøre forespørselen med. Hvis ingen er valgt, velges sats som ligger i valgt miljø.</p>
+<p>Bruk <kbd>J</kbd>/<kbd>K</kbd> eller piltastene for å flytte mellom radene, og <kbd>Esc</kbd> for å lukke detaljpanelet. Slå på <strong>Live</strong> over tabellen for å oppdatere listen automatisk hvert 10. sekund, eller trykk <strong>Oppdater</strong>.</p>
 </div>
 <div class="sect2">
-<h3 id="_søkefunksjonalitet_i_logviewer">1.1. Søkefunksjonalitet i logviewer</h3>
+<h3 id="_filtrere_i_logviewer">1.1. Filtrere i logviewer</h3>
 <div class="imageblock">
 <div class="content">
-<img src="images/logviewer-søk.PNG" alt="logviewer søk">
+<img src="images/logviewer-filtre.png" alt="Filterpanelet i logviewer" width="300">
 </div>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Dolly/Orkestratoren</strong> - Styrer hvorvidt det vises transaksjoner gjort gjennom Dolly og Orkestratoren.
-Skjules som standard.</p>
+<p><strong>Miljø</strong> – Hvilket miljø du henter logg fra. <em>Alle</em> viser alle miljøene samlet.</p>
 </li>
 <li>
-<p><strong>Response</strong> - Styrer hvorvidt det vises response. Fjern avhuking om det er kun nødvendig å se forespørsler.
-Vises som standard.</p>
+<p><strong>Tidsrom</strong> – De siste 15 minuttene, 30 minuttene, timen eller 24 timene. Velg <em>Egen</em> for å angi fra- og til-tidspunkt selv.</p>
 </li>
 <li>
-<p><strong>Miljø</strong> - Styrer hvilket miljø det hentes log fra.</p>
+<p><strong>Transaction ID</strong> – Det gjøres som regel kall til flere tjenester i samme kallkjede. Med transaksjons-ID-en finner du alle kallene som hører sammen. Du finner ID-en som regel i applikasjonsloggene.</p>
 </li>
 <li>
-<p><strong>TransaksjonsId</strong> - Det blir som regel gjort kall til flere forskjellige tjenester.
-For å få filtrert ut alle som tilhører en bestemt kallrekke bruker man TransactionId. Denne id&#8217;en finner man som regel i logs.adeo.no.</p>
+<p><strong>Sak ID, PEN person ID, Tjeneste og Virk</strong> – Søk direkte på sak, person, tjeneste (for eksempel <code>beregn/alderspensjon</code>) eller virkningsdato. Fødselsnummer kan ikke brukes.</p>
 </li>
 <li>
-<p><strong>Metadata</strong> - Her er det mulig å fylle inn både saksid og penpersonid.
-Førstnevnte er mer relevant for testing. FNR kan ikke brukes.</p>
+<p><strong>Flere filtre</strong> – Søk også på ClassName, satstabell, konsument, HTTP-status og om kontrollen var OK.</p>
 </li>
 <li>
-<p><strong>Dato</strong> - Hvis man ikke har transactionid, saksid eller penpersonid så er det mulig å filtrere etter dato og tidspunkt.
-Her er det viktig å være så presis som mulig (+/- 10m) for å få korrekt resultat.</p>
+<p><strong>Vis Dolly og Orkestratoren</strong> – Tar med kall fra Dolly og Orkestratoren. Disse er skjult som standard.</p>
 </li>
 </ol>
+</div>
+<div class="paragraph">
+<p>Søket oppdateres mens du skriver. Aktive filtre vises som merkelapper over tabellen og kan fjernes der. <strong>Nullstill</strong> fjerner alle filtrene.</p>
 </div>
 <div class="admonitionblock important">
 <table>
 <tr>
 <td class="icon">
-<i class="fa icon-important" title="Important"></i>
+<i class="fa icon-important" title="Viktig"></i>
 </td>
 <td class="content">
-Merk at innslag i loggen slettes etter 30 dager (60 dager for Q0). Dersom man ønsker å spare på et innslag utover dette antall dager må loggen lastes ned lokalt. Trykk nedlasting ved XML ikonet.
+Logginnslag slettes etter 10 dager i produksjon og 60 dager i test (dev). Vil du ta vare på et innslag lenger, må du laste ned JSON-en fra <em>JSON</em>-fanen i detaljpanelet.
 </td>
 </tr>
 </table>
@@ -539,55 +595,243 @@ Merk at innslag i loggen slettes etter 30 dager (60 dager for Q0). Dersom man ø
 </div>
 </div>
 <div class="sect1">
-<h2 id="_kjør_beregning_av_pensjon">2. Kjør beregning av pensjon</h2>
+<h2 id="_åpne_en_beregning_uten_logviewer">2. Åpne en beregning uten logviewer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Hvis du allerede har logg-ID-en, kan du åpne Beregn pensjon direkte og lime den inn på startsiden. Du kan også legge logg-ID-en rett i adressen, for eksempel <code>…/123456</code>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/beregn-start.png" alt="Startsiden i Beregn pensjon">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_beregn_pensjon">3. Beregn pensjon</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
-<img src="images/beregnpensjon.PNG" alt="beregnpensjon">
+<img src="images/beregn-oversikt.png" alt="Beregn pensjon med grunnlag og resultat">
 </div>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Velg miljø</strong> - Velg det miljø du ønsker å gjennomføre beregningen i. Typiske valg her er å bruke Q0 for prodlikt eller testmiljøene Q1,Q2 eller Q5. Se <a href="https://confluence.adeo.no/display/PREG/Versjonsoversikt#">Versjonsoversikten</a> oversikt over hvilke historier som ligger i de forskjellige miljø.</p>
+<p><strong>Miljø</strong> – Miljøet beregningen kjøres i. Se <a href="#_velge_miljø_og_sats">Velge miljø og sats</a>.</p>
 </li>
 <li>
-<p><strong>Sats fra miljø</strong> - Dersom man ønsker å gjennomføre beregningen på en spesiell sats kan man overstyre satstabellen. Se <a href="https://pensjon-regler-satsviewer.dev-fss.nais.io/">Satsoversikten</a> for detaljer på satsene. Bruk valget <em>Sats fra miljø</em> for å benytte eksisterende sats i miljøet.</p>
+<p><strong>Sats</strong> – Satstabellen beregningen bruker. Standard er <em>Fra miljø</em>.</p>
 </li>
 <li>
-<p><strong>Åpne fil</strong> - Hvis du åpner nettsiden uten å gå gjennom logvieweren har du kun mulighet til å laste opp og kjøre egen XML. Dette gjør du ved å klikke på 'Åpne fil' &#8594; Velg fil.</p>
+<p><strong>Regel-logg</strong> – Viser loggen fra pensjon-regler for beregningen. Se <a href="#_regel_logg">Regel-logg</a>.</p>
 </li>
 <li>
-<p><strong>Vis regel-logg</strong> - Dersom man ønsker å se regel-loggen fra pensjon-regler så trykk på denne og loggen vil vises i et modalt vindu.</p>
+<p><strong>Bruksanvisning</strong> – Åpner denne siden i en ny fane.</p>
+</li>
+<li>
+<p><strong>Fargetema</strong> – Velg <em>Følg system</em>, <em>Lyst</em> eller <em>Mørkt</em>. Valget huskes til neste gang.</p>
+</li>
+<li>
+<p><strong>Status og beregning</strong> – Status for beregningen, miljøet den er kjørt i, logg-ID og navnet på forespørselen. Hvis du har byttet miljø, står det også hvilket miljø innslaget opprinnelig ble logget i.</p>
+</li>
+<li>
+<p><strong>Om saken</strong> – Tjeneste, Sak ID, PEN person ID og virkningsdato. Bruk kopieringsikonet for å kopiere Sak ID eller PEN person ID.</p>
+</li>
+<li>
+<p><strong>Kjør på nytt</strong> – Kjører den samme beregningen en gang til.</p>
+</li>
+<li>
+<p><strong>Visning</strong> – <em>Delt</em> viser grunnlag og resultat side om side. <em>Grunnlag</em> og <em>Resultat</em> viser bare den ene delen i full bredde. Valget huskes til neste gang.</p>
+</li>
+<li>
+<p><strong>Skillelinje</strong> – Dra i linjen for å gjøre grunnlag eller resultat bredere.</p>
 </li>
 </ol>
 </div>
-<div class="admonitionblock important">
-<table>
+<div class="paragraph">
+<p>Til venstre ser du <strong>Grunnlaget</strong> (det som ble sendt inn til pensjon-regler). Til høyre ser du <strong>Resultatet</strong> og satstabellen som ble brukt.</p>
+</div>
+<div class="sect2">
+<h3 id="_velge_miljø_og_sats">3.1. Velge miljø og sats</h3>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<tbody>
 <tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-Om det ikke finnes noen regel-logg vil knappen være "slukket".
-</td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="images/beregn-miljo.png" alt="Menyen for miljø" width="420">
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="images/beregn-sats.png" alt="Menyen for satstabell" width="420">
+</div>
+</div></div></td>
 </tr>
+</tbody>
 </table>
+<div class="paragraph">
+<p>I test kan du velge mellom Q0 (lik produksjon) og testmiljøene Q1, Q2 og Q5. I produksjon kan du velge mellom PROD og Verifisering. <em>Lokal</em> kjører beregningen mot pensjon-regler på din egen maskin (<code>localhost:8080</code>).</p>
 </div>
 <div class="paragraph">
-<p>En ny beregning gjennomføres og vises automatisk hvergang etter valg.</p>
+<p>Vil du kjøre beregningen med en bestemt sats, velger du satstabellen i <strong>Sats</strong>-menyen. Se <a href="https://pensjon-regler-satsviewer.intern.dev.nav.no/">Satsoversikten</a> for detaljer om satsene. Velg <em>Sats fra miljø</em> for å bruke satsen som gjelder i miljøet.</p>
+</div>
+<div class="paragraph">
+<p>Beregningen kjøres automatisk på nytt hver gang du bytter miljø eller sats.</p>
 </div>
 <div class="admonitionblock important">
 <table>
 <tr>
 <td class="icon">
-<i class="fa icon-important" title="Important"></i>
+<i class="fa icon-important" title="Viktig"></i>
 </td>
 <td class="content">
-Hvis du har valgt en response (grå linjer) fra logviewer vil ikke endringer i miljø eller sats påvirke beregning. I slike tilfeller ser man kun på det resultat som ble produsert akkurat på det tidspunktet.
+Åpner du et innslag som bare har en response, viser Beregn pensjon resultatet slik det ble lagret. Da påvirker ikke valg av miljø eller sats resultatet. Vanligvis åpner logviewer requesten, og da kjøres beregningen på nytt.
 </td>
 </tr>
 </table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_lese_grunnlag_og_resultat">3.2. Lese grunnlag og resultat</h3>
+<div class="paragraph">
+<p>Grunnlag og resultat er delt inn i faner. Noen faner har underfaner, enten i en rad øverst eller i en liste på venstre side.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/beregn-tabell.png" alt="Tabell med åpen beskrivelse">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Tabeller med to kolonner viser feltnavn til venstre og verdi til høyre. Andre tabeller har overskrifter i første rad. En siste rad med fet skrift er en sumrad.</p>
+</li>
+<li>
+<p>En <strong>blå</strong> verdi med et lite i-ikon har en beskrivelse. Klikk på verdien for å se den.</p>
+</li>
+<li>
+<p>En <strong>oransje</strong> verdi med kalkulatorikon er regnet ut med en formel. Klikk på verdien for å vise utregningen under raden. Du kan ha flere formler åpne samtidig.</p>
+</li>
+<li>
+<p>Et spørsmålstegn ved siden av en verdi gir en kort forklaring når du klikker på det.</p>
+</li>
+<li>
+<p>Tabeller uten innhold (med navn som «Ingen …») vises som én grå linje.</p>
+</li>
+<li>
+<p>Datoer vises som ÅÅÅÅ-MM-DD.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_beregningstre_og_formler">3.3. Beregningstre og formler</h3>
+<div class="paragraph">
+<p>Mange beregninger har et <strong>beregningstre</strong>, for eksempel under fanen <em>Beregning Kap 19</em> i resultatet. Treet viser hvilke beregninger resultatet består av, som <code>BER FOLKETRYGD</code> med underberegningen <code>AP-BER-FOLKETRYGD</code>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/beregn-tre.png" alt="Beregningstre med en åpen formel">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Klikk på en node i treet til venstre for å se detaljene for den til høyre. Over overskriften ser du hvor i treet du er.</p>
+</li>
+<li>
+<p>Bruk pilene for å åpne og lukke grener, eller <strong>Åpne alle</strong>/<strong>Lukk alle</strong> for hele treet.</p>
+</li>
+<li>
+<p>Noder merket <strong>IKKE BRUKT</strong> ble vurdert, men ikke brukt i resultatet.</p>
+</li>
+<li>
+<p>En formel vises som et kort med navn, formel og utregning med resultat. Delformler vises under, slik at du kan følge utregningen helt ned.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Noen beregninger viser også en <strong>regelflyt</strong>: et tre med reglene som ble kjørt. Et grønt hake-ikon betyr at regelen ble brukt, og et overstreket ikon betyr at den ikke ble brukt.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_regel_logg">3.4. Regel-logg</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/beregn-regellogg.png" alt="Regel-loggen i et eget vindu">
+</div>
+</div>
+<div class="paragraph">
+<p>Klikk <strong>Regel-logg</strong> øverst for å se loggen fra pensjon-regler.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Skriv i søkefeltet for å vise bare linjene som inneholder teksten. Antall treff vises under søkefeltet.</p>
+</li>
+<li>
+<p>Linjer med feil (FEIL, ERROR eller Exception) er markert med rødt.</p>
+</li>
+<li>
+<p>Bruk <strong>Kopier</strong> eller <strong>Last ned</strong> for å ta vare på loggen (lastes ned som <code>regel-logg.txt</code>).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Merk"></i>
+</td>
+<td class="content">
+Har beregningen ingen regel-logg, er knappen grå.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_når_beregningen_feiler">3.5. Når beregningen feiler</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/beregn-feil.png" alt="Beregning som har feilet">
+</div>
+</div>
+<div class="paragraph">
+<p>Statusen øverst til venstre viser hvordan det gikk:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beregner …</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beregningen pågår.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beregnet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beregningen er ferdig, og resultatet vises.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Beregning feilet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pensjon-regler svarte med en feil. Grunnlaget vises fortsatt. Klikk <strong>Vis teknisk feilmelding</strong> for å se hele feilen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ingen kontakt</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beregn pensjon fikk ikke svar fra miljøet. Prøv igjen, eller velg et annet miljø.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Står det <strong>Fant ikke logginnslaget</strong>, er logg-ID-en feil, eller innslaget er slettet. Innslag slettes etter 10 dager i produksjon og 60 dager i test.</p>
+</div>
 </div>
 </div>
 </div>
