@@ -6,8 +6,16 @@
 :nofooter:
 :imagesdir: images
 :icons: font
+:experimental:
+:lang: nb
+:table-caption: Tabell
+:figure-caption!:
+:important-caption: Viktig
+:note-caption: Merk
+:tip-caption: Tips
+:docinfo: shared
 
-= Beregn Pensjon
+= Beregn pensjon – bruksanvisning
 
 include::intro.adoc[]
 

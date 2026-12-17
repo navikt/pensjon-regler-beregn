@@ -59,72 +59,119 @@ const formelCell = (data: string, tree: FormelNodeElement): CellElement =>
 const faktumCell = (data: string, details: TableElement): CellElement =>
     cell(data, {popoverType: PopoverType.FAKTUM, popoverContent: [details as unknown as NodeElement]});
 
-const G = "124 028";
+const descriptionCell = (data: string, rows: [string, string][]): CellElement =>
+    cell(data, {popoverType: PopoverType.DESCRIPTION, popoverContent: [keyValueTable("", rows) as unknown as NodeElement]});
 
-const grunnpensjonFormel = formel("Grunnpensjon", "GP = G × sats × TT/40", `${G} × 0,90 × 40/40`, "111 625", [
-    formel("Grunnbeløp", "G", "Grunnbeløp per 2025-05-01", G),
-    formel("Sats", "sats", "Gift med pensjonist", "0,90"),
-    formel("Trygdetidsfaktor", "TT/40", "40 / 40", "1,00"),
-]);
+/** Tabell uten rader, slik pensjon-regler sender «Ingen …»-tabeller. */
+const empty = (name: string): TableElement => table(name, []);
 
-const tilleggspensjonFormel = formel("Tilleggspensjon", "TP = G × SPT × 0,45 × FPP-andel", `${G} × 5,42 × 0,45 × 1`, "302 504", [
-    formel("Sluttpoengtall", "SPT", "Snitt av 20 beste poengår", "5,42", [
-        formel("Poengår før 1992", "", "Poengår med 45 % opptjening", "18"),
-        formel("Poengår etter 1991", "", "Poengår med 42 % opptjening", "22"),
+const G = "136549";
+
+// Tallene henger sammen: G = 136549, SPT = 4.78, 10 poengår før 1992 og 30 etter 1991, full trygdetid.
+const tpFormel = formel("TP_etter_bruttoPerAr", "tp * 1 / 1", "279031.05 * 1 / 1", "279031.05", [
+    formel("tp", "(tp_f92 + tp_e91)", "(73429.22 + 205601.83)", "279031.05", [
+        formel("tp_f92", "0.45 * G * SPT * PÅ_F92 / 40", `0.45 * ${G} * 4.78 * 10 / 40`, "73429.22"),
+        formel("tp_e91", "0.42 * G * SPT * PÅ_E91 / 40", `0.42 * ${G} * 4.78 * 30 / 40`, "205601.83"),
     ]),
 ]);
 
-const personTable = keyValueTable("Person", [
-    ["Fødselsdato", "14.03.1961"],
-    ["Sivilstand", cell("Gift", {tooltip: "Hentet fra Folkeregisteret 2025-01-02"})],
-    ["Ektefelle mottar pensjon", "Ja"],
-    ["Uttaksgrad", "100 %"],
-    ["Virkningstidspunkt", "2025-04-01"],
-    ["Bostedsland", "Norge"],
+const ptFormel = formel("PT_etter_bruttoPerAr", "pt * 1 / 1", "-142482.05 * 1 / 1", "-142482.05", [
+    formel("pt", "mpn_sats * G * TT_anv / 40 - tp", `1.0 * ${G} * 40 / 40 - 279031.05`, "-142482.05"),
 ]);
 
-const trygdetidTable = table("Trygdetidsperioder", [
-    [header("Fra og med"), header("Til og med"), header("Land"), header("Poengår", "Brukes ved beregning av tilleggspensjon")],
-    [cell("14.03.1977"), cell("31.12.1984"), cell("Norge"), cell("Nei")],
-    [cell("01.01.1985"), cell("30.06.1990"), cell("Sverige"), cell("Nei")],
-    [cell("1990-07-01"), cell("2024-12-31"), cell("Norge"), cell("Ja")],
-    [header("Sum faktisk trygdetid"), cell(""), cell(""), faktumCell("40 år", keyValueTable("Trygdetid", [
-        ["Faktisk trygdetid Norge", "34 år 2 mnd"],
-        ["Avtaleland (Sverige)", "5 år 6 mnd"],
-        ["Avrundet", "40 år"],
+const gpBeskrivelse: [string, string][] = [
+    ["pSats_gp", "0.9"],
+    ["satsType", "ORDINAER"],
+    ["ektefelleInntektOver2G", "false"],
+    ["anvendtTrygdetid", "40"],
+];
+
+const ytelseskomponenter = (name: string) => table(name, [
+    [header("ytelsekomponentType"), header("brutto"), header("netto"), header("bruttoPerAr"), header("formelKode")],
+    [descriptionCell("GP", gpBeskrivelse), cell("10241"), cell("10241"), cell("122894.1"), cell("BasGP1")],
+    [descriptionCell("TP", [["spt", "4.78"], ["pa_f92", "10"], ["pa_e91", "30"]]), cell("23253"), cell("23253"), formelCell("279031.05", tpFormel), cell("BasTP1")],
+    [descriptionCell("PT", [["minstepensjonsnivaSats", "1.0"], ["benyttetSivilstand", "GIFT"]]), cell("0"), cell("0"), formelCell("-142482.05", ptFormel), cell("BasPenT3")],
+    [cell(""), cell(" - "), cell(" - "), cell("401925.15"), cell("")],
+]);
+
+const kravhode = keyValueTable("Kravhode", [
+    ["afpOrdning", " - "],
+    ["kravVelgType", "FORSTEG_BH"],
+    ["sakType", "ALDER"],
+    ["regelverkTypeEnum", "N_REG_G_OPPTJ"],
+    ["boddEllerArbeidetIUtlandet", "false"],
+    ["uttaksgradListe", "1"],
+]);
+
+const persongrunnlag = keyValueTable("Persongrunnlag", [
+    ["penPerson", "22948167"],
+    ["fodselsdato", "1953-08-14"],
+    ["sisteGyldigeOpptjeningsAr", "2024"],
+    ["statsborgerskap", "NOR"],
+    ["flyktning", "false"],
+    ["antallAndreBarn", "0"],
+    ["dodsdato", " - "],
+    ["utenlandsopphold", cell("false", {tooltip: "Hentet fra Folkeregisteret"})],
+]);
+
+const opptjeningsgrunnlag = table("Opptjeningsgrunnlag", [
+    [header("ar"), header("opptjeningType"), header("pi"), header("pp"), header("bruk"), header("grunnlagKilde")],
+    ...Array.from({length: 40}, (_, i) => {
+        const ar = 1982 + i;
+        return [cell(String(ar)), cell("PPI"), cell(String(Math.round(160_000 + i * 18_250))), cell(ar < 1992 ? "4.12" : "4.95"), cell("true"), cell("POPP")];
+    }),
+]);
+
+const trygdetid = keyValueTable("Folketrygd", [
+    ["regelverkType", "N_REG_G_OPPTJ"],
+    ["tt", "40"],
+    ["anvendtFlyktningFaktum", faktumCell("'Anvendt flyktning' (IKKE_RELEVANT)", keyValueTable("", [
+        ["faktumNavn", "Anvendt flyktning"],
+        ["verdi", "IKKE_RELEVANT"],
+        ["kilde", "PersonenErFlyktningRS.AnvendtFlyktning_ikkeRelevant"],
     ]))],
+    ["virkFom", "2026-01-01"],
+    ["tt_fa_mnd", "612"],
+    ["tt_fa", "år: 51 mnd: 0 dager: 0"],
+    ["ftt", "0"],
 ]);
 
-const opptjeningRows = (from: number, to: number) => Array.from({length: to - from + 1}, (_, i) => {
-    const year = from + i;
-    const inntekt = 380_000 + i * 21_500;
-    const poeng = (4.2 + (i % 7) * 0.31).toFixed(2).replace(".", ",");
-    return [cell(String(year)), cell(inntekt.toLocaleString("nb-NO") + " kr"), cell(poeng), cell(i % 5 === 0 ? "Nei" : "Ja")];
-});
-
-const opptjeningTabs = tabList("Opptjening per tiår", Position.SIDE, [
-    tab("1990–1999", [table("Pensjonspoeng 1990–1999", [[header("År"), header("Inntekt"), header("Poengtall"), header("Blant 20 beste")], ...opptjeningRows(1990, 1999)])]),
-    tab("2000–2009", [table("Pensjonspoeng 2000–2009", [[header("År"), header("Inntekt"), header("Poengtall"), header("Blant 20 beste")], ...opptjeningRows(2000, 2009)])]),
-    tab("2010–2024", [table("Pensjonspoeng 2010–2024", [[header("År"), header("Inntekt"), header("Poengtall"), header("Blant 20 beste")], ...opptjeningRows(2010, 2024)])]),
+const soker = tabList("SOKER", Position.SIDE, [
+    tab("Oversikt", [persongrunnlag]),
+    tab("Opptjeningsgrunnlag", [opptjeningsgrunnlag]),
+    tab("Boperioder", [table("Boperioder", [
+        [header("fom"), header("tom"), header("land"), header("ikkeProRata"), header("grunnlagKilde")],
+        [cell("1969-08-14"), cell(" - "), cell("NOR"), cell("false"), cell("PDL")],
+    ])]),
+    tab("Trygdetid", [trygdetid, table("Merknader", [
+        [header("flettetTekst")],
+        [cell("Faktisk trygdetid er regnet fra 16 års dato 1969-09-01 til stønadstilfellets inntreden 2020-08-31.")],
+        [cell("Full trygdetid er 40 år.")],
+    ]), empty("Ingen EØS Trygdetid")]),
+    tab("Uføre", [empty("Ingen Uføregrunnlag"), empty("Ingen Uførehistorikk")]),
 ]);
 
 const arc = (name: string, used: boolean, children: ArcNodeElement[] = []): ArcNodeElement => ({
     type: ElementType.ARCNODE, name, used, children
 });
 
-const regelflyt = arc("BeregnAlderspensjon2011", true, [
-    arc("FastsettTrygdetid", true, [arc("TrygdetidNorge", true), arc("TrygdetidAvtaleland", true), arc("TrygdetidEOS", false)]),
-    arc("BeregnGrunnpensjon", true),
-    arc("BeregnTilleggspensjon", true, [arc("Sluttpoengtall", true), arc("Overkompensasjon", false)]),
-    arc("BeregnPensjonstillegg", false),
-    arc("BeregnMinstenivatillegg", false),
+const regelflyt = arc("FørsteUttakAlderspensjon2011EksportFlyt", true, [
+    arc("BestemEksportberegningFlyt", true, [arc("AvklarEksportrettRS", true), arc("PersonenErFlyktningRS", true)]),
+    arc("FastsettTrygdetidFlyt", true, [arc("TrygdetidNorgeRS", true), arc("TrygdetidEOSRS", false)]),
+    arc("BeregnAlderspensjon2011Flyt", true, [arc("BeregnGrunnpensjonRS", true), arc("BeregnTilleggspensjonRS", true), arc("BeregnPensjonstilleggRS", true)]),
+    arc("GjenlevenderettFlyt", false),
 ]);
 
 export const mockRequestData: DataElement[] = [
-    tabList("Grunnlag", Position.TOP, [
-        tab("Persongrunnlag", [personTable]),
-        tab("Trygdetid", [trygdetidTable]),
-        tab("Opptjening", [opptjeningTabs]),
+    tabList("Request", Position.TOP, [
+        tab("Request", [
+            keyValueTable("", [["virkFom", "2026-12-01"], ["virkTom", " - "], ["forsteVirk", "2026-12-01"]]),
+            kravhode,
+            keyValueTable("Uttaksgrader", [["fomDato", "2026-12-01"], ["tomDato", " - "], ["uttaksgrad", "100"]]),
+            empty("Ingen InfoPavirkendeYtelse"),
+        ]),
+        tab("SOKER", [soker]),
+        tab("EKTEF", [keyValueTable("Persongrunnlag", [["penPerson", "-2"], ["fodselsdato", "1955-02-03"], ["grunnlagsrolle", "EKTEF"]])]),
         tab("Regelflyt", [regelflyt]),
     ]),
 ];
@@ -133,47 +180,63 @@ const beregningNode = (name: string, used: boolean, data: DataElement[], childre
     type: ElementType.BEREGNINGNODE, name, used, children, data: data as TabElement[]
 });
 
-const sammendrag = table("Sammendrag per måned", [
-    [header("Ytelse"), header("Brutto per år"), header("Brutto per måned")],
-    [cell("Grunnpensjon"), formelCell("111 625 kr", grunnpensjonFormel), cell("9 302 kr")],
-    [cell("Tilleggspensjon"), formelCell("302 504 kr", tilleggspensjonFormel), cell("25 209 kr")],
-    [cell("Pensjonstillegg"), cell("0 kr", {tooltip: "Ikke innvilget – tilleggspensjon overstiger særtillegget"}), cell("0 kr")],
-    [header("Sum"), header("414 129 kr"), header("34 511 kr")],
-]);
-
-const alderspensjon = beregningNode("Alderspensjon 2011", true, [
-    tab("Sammendrag", [sammendrag]),
+const beregningKap19 = beregningNode("BER FOLKETRYGD", true, [
+    tabList("", Position.TOP, [tab("Aldersberegning Kap 19", [
+        keyValueTable("", [
+            ["forholdstall", "0.709"],
+            ["grunnbelop", G],
+            ["tt_anv", "40"],
+            ["resultatType", "AP2011"],
+            ["beregningGjelderType", " - "],
+            ["beregningsMetode", "FOLKETRYGD"],
+            ["beregningType", "BER"],
+        ]),
+        ytelseskomponenter("Basispensjon"),
+        empty("Ingen Restpensjon"),
+        empty("Ingen Basispensjon Uten GJR"),
+    ])]),
 ], [
-    beregningNode("Grunnpensjon", true, [tab("Grunnpensjon", [
-        keyValueTable("Grunnpensjon", [["Sats", "0,90"], ["Trygdetid", "40/40"], ["Årsbeløp", formelCell("111 625 kr", grunnpensjonFormel)]]),
+    beregningNode("AP-BER-FOLKETRYGD", true, [tabList("", Position.TOP, [
+        tab("Beregning", [
+            keyValueTable("", [["resultatType", "AP"], ["beregningType", "BER"], ["beregningsMetode", "FOLKETRYGD"], ["virkFom", "2026-12-01"]]),
+            ytelseskomponenter("Ytelseskomponenter"),
+        ]),
+        tab("Sluttpoengtall", [
+            keyValueTable("SPT", [["pt", "4.78"], ["poengTillegg", "0.0"]]),
+            keyValueTable("Poengrekke SPT", [["pa", "40"], ["pa_f92", "10"], ["pa_e91", "30"], ["startar", "1982"], ["sluttar", "2024"]]),
+        ]),
+        tab("Trygdetid", [trygdetid]),
     ])]),
-    beregningNode("Tilleggspensjon", true, [tab("Tilleggspensjon", [
-        keyValueTable("Tilleggspensjon", [["Sluttpoengtall", "5,42"], ["Poengår", "40"], ["Årsbeløp", formelCell("302 504 kr", tilleggspensjonFormel)]]),
-    ])], [
-        beregningNode("Sluttpoengtall", true, [tab("Sluttpoengtall", [
-            keyValueTable("Sluttpoengtall", [["Antall poengår", "40"], ["20 beste år (snitt)", "5,42"]]),
-        ])]),
-        beregningNode("Overkompensasjon", false, []),
-    ]),
-    beregningNode("Pensjonstillegg", false, [tab("Pensjonstillegg", [
-        keyValueTable("Pensjonstillegg", [["Status", "Ikke innvilget"], ["Årsak", "Tilleggspensjon overstiger særtillegg"]]),
-    ])]),
-    beregningNode("Minstenivåtillegg", false, []),
+    beregningNode("AP-BER-EOS", false, []),
 ]);
 
 export const mockResponseData: DataElement[] = [
-    alderspensjon,
-    tabList("Resultatoversikt", Position.TOP, [
-        tab("Utbetaling", [table("Utbetalingsperioder", [
-            [header("Fra og med"), header("Til og med"), header("Brutto"), header("Skatt"), header("Netto")],
-            [cell("2025-04-01"), cell("2025-04-30"), cell("34 511 kr"), cell("9 318 kr"), cell("25 193 kr")],
-            [cell("2025-05-01"), cell(""), cell("35 120 kr"), cell("9 482 kr"), cell("25 638 kr")],
+    tabList("", Position.TOP, [
+        tab("Beregningsresultat 2011 Resultat", [tabList("", Position.TOP, [
+            tab("AP 2011", [
+                keyValueTable("", [["virkFom", "2026-12-01"], ["virkTom", " - "], ["uttaksgrad", "100"], ["epsMottarPensjon", "true"]]),
+                table("Pensjon Under Utbetaling", [
+                    [header("ytelsekomponentType"), header("brutto"), header("netto"), header("bruttoPerAr"), header("formelKode")],
+                    [descriptionCell("GP", gpBeskrivelse), cell("7261"), cell("7261"), cell("87131.9"), cell("ApGP1")],
+                    [descriptionCell("TP", [["forholdstall", "0.709"]]), cell("16486"), cell("16486"), formelCell("197833.01", formel("TP_AP2011", "tp * forholdstall", "279031.05 * 0.709", "197833.01")), cell("ApTP1")],
+                    [cell(""), cell("23747"), cell("23747"), cell("284964.91"), cell("")],
+                ]),
+                empty("Ingen Pensjon Under Utbetaling Uten GJR"),
+                empty("Ingen Merknader"),
+            ]),
+            tab("Beregning Kap 19", [beregningKap19]),
+            tab("Beregningsinformasjon Kap 19", [
+                keyValueTable("Beregningsinformasjon", [["penPerson", "22948167"], ["ektefelleMottarPensjon", "true"], ["rettPaGjenlevenderett", "false"]]),
+                keyValueTable("SPT", [["pt", "4.78"], ["poengTillegg", "0.0"]]),
+            ]),
+            tab("Beregningsinformasjon avdød", [empty("Ingen Beregningsinformasjon"), empty("Ingen SPT")]),
         ])]),
-        tab("Formler", [grunnpensjonFormel, tilleggspensjonFormel]),
+        tab("Kontrollpunkt", [empty("Ingen Merknader Kontrollpunkt")]),
+        tab("Toggles", [keyValueTable("", [["eksportberegning2026", "true"], ["nyGjenlevenderett", "false"]])]),
     ]),
 ];
 
-export const mockSatsTabeller: string[] = ["SATS_2025_05", "SATS_2024_05", "SATS_2023_05", "TEST_G_150000"];
+export const mockSatsTabeller: string[] = ["PROD_20260904", "PROD_20260501", "PROD_20250501", "TEST_G_150000"];
 
 interface RealFixture {
     service: string;
@@ -212,12 +275,12 @@ const mockLogMetadata = (id: string) => {
     return {
         className: id === "feil"
             ? "no.nav.pensjon.regler.domain.api.request.RevurderingAlderspensjon2016Request"
-            : "no.nav.pensjon.regler.domain.api.request.BeregnAlderspensjon2011ForsteUttakRequest",
-        endpoint: id === "feil" ? "/api/revurderingAlderspensjon2016" : "/api/beregnAlderspensjon2011ForsteUttak",
-        personer: [{rolle: "SOKER", id: 22948167}],
+            : "no.nav.pensjon.regler.domain.api.request.FørsteUttakAlderspensjon2011Request",
+        endpoint: id === "feil" ? "/api/revurderingAlderspensjon2016" : "/api/førsteUttakAlderspensjon2011",
+        personer: [{rolle: "SOKER", id: 22948167}, {rolle: "EKTEF", id: -2}],
         saksId: "25106433",
-        virk: "2025-04-01",
-        satsTabell: "SATS_2024_05",
+        virk: "2026-12-01",
+        satsTabell: "PROD_20260904",
     };
 };
 
@@ -244,14 +307,44 @@ export const mockGuiModelAsync = (id: string, className: string, environment: st
         : Promise.resolve(mockGuiModel(id, className, environment, sats));
 
 const mockGuiModel = (id: string, className: string, environment: string, sats: string): GuiModel => {
+    const service = (className.split(".").pop() ?? "").replace(/Request$/, "");
+    const satstabell = sats || "PROD_20260904";
     const debugLog = [
-        `[${new Date().toISOString()}] Starter ${className.split(".").pop()} i ${environment}`,
-        `Satstabell: ${sats || "fra miljø (SATS_2025_05)"}`,
-        "Regel BeregnAlderspensjon2011 → FastsettTrygdetid: 40 år",
-        "Regel BeregnGrunnpensjon: 124028 × 0.90 × 40/40 = 111625",
-        "Regel BeregnTilleggspensjon: SPT 5.42, poengår 40",
-        "Regel BeregnPensjonstillegg: ikke innvilget (TP > særtillegg)",
-        id === "feil" ? "FEIL: Mangler uttaksgrad for periode 2016-01-01" : "Beregning fullført OK",
+        `[RUN] SERVICE: ${service}Service`,
+        `[   ] VERSJON: 2026.12.17-09.46-ec714c6@sha256 (${environment})`,
+        `[   ] SATSTABELL: ${satstabell}`,
+        `[FUN] ${service}Service`,
+        "[FUN] finnEktefelle(...)",
+        "[FUN] finnEktefelle(...)",
+        `<${service}EksportFlyt>`,
+        `  [SATS] forholdstallVed67m fra ${satstabell} for årskull 1953, alder 67 og måned 0 = 1.055`,
+        `  [SATS] forholdstallVedVirk fra ${satstabell} for årskull 1953, alder 73 og måned 4 = 0.709`,
+        "  [   ]    ftVed67m var NaN blir 1.055",
+        "  [   ]    ftVedVirk var NaN blir 0.709",
+        "  [   ]    type var INGEN blir SATS",
+        `  [SATS] delingstallVed67m fra ${satstabell} for årskull 1953, alder 67 og måned 0 = NaN`,
+        `  [SATS] delingstallVedVirk fra ${satstabell} for årskull 1953, alder 0 og måned 0 = -1.0`,
+        "  [   ]    dtVed67m var NaN blir NaN",
+        "  [   ]    dtVedVirk var NaN blir -1.0",
+        "  [   ]    type var INGEN blir SATS",
+        "  [FUN] overforEktefelleMottarPensjonFlagg",
+        "  <BestemEksportberegningFlyt>",
+        "    [HIT] AvklarEksportrettRS.FortsattMedlemFolketrygden1",
+        "    [DBG] PersonenErFlyktningRS",
+        "    [   ]    pg.flyktning: false",
+        "    [   ]    ytelsestype: AP",
+        "    [HIT] PersonenErFlyktningRS.AnvendtFlyktning_ikkeRelevant",
+        "    [HIT] BestemEksportBeregningRS.IkkeEksportBeregning",
+        "  </BestemEksportberegningFlyt>",
+        "  <BeregnAlderspensjon2011Flyt>",
+        "    [HIT] BeregnGrunnpensjonRS.SatsGiftMedPensjonist",
+        "    [HIT] BeregnTilleggspensjonRS.SPT",
+        "    [   ]    spt var NaN blir 4.78",
+        "    [HIT] BeregnPensjonstilleggRS.IkkeRettPaPensjonstillegg",
+        id === "feil"
+            ? "    [ERR] RegelmotorValideringException: Mangler uttaksgrad for periode 2016-01-01"
+            : "  </BeregnAlderspensjon2011Flyt>",
+        ...(id === "feil" ? [] : [`</${service}EksportFlyt>`]),
     ].join("\n");
 
     if (id === "feil") {
@@ -269,6 +362,6 @@ const mockGuiModel = (id: string, className: string, environment: string, sats: 
     return {
         request: mockRequestData,
         response: mockResponseData,
-        metadata: {className, status: "ok", info: "", bruktSats: sats || "SATS_2025_05", debugLog},
+        metadata: {className, status: "ok", info: "", bruktSats: sats || "PROD_20260904", debugLog},
     };
 };

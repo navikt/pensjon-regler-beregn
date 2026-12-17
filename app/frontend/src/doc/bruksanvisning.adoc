@@ -1,45 +1,122 @@
-'''
-== Start fra logviewer
+== Finn beregningen i logviewer
 
-Den mest vanlige måten å åpne *Beregn Pensjon* på er å gå inn via https://pensjon-regler-logviewer-app.intern.dev.nav.no[pensjon-regler-logviewer applikasjonen]
+Som regel åpner du Beregn pensjon fra *pensjon-regler-logviewer*. Der finner du logginnslaget du vil se på, og åpner det i Beregn pensjon.
 
-Her har du mulighet til å gå direkte til *Beregn Pensjon* med det log-innslaget du ønsker å se grunnlag og resultat for.
-Dette gjøres ved å klikke på ikonet under _Beregn_. Vinduet åpnes i ny fane.
+image::logviewer-oversikt.png["Logviewer med filtre, transaksjonstabell og detaljpanel"]
 
-image::logviewer-to-beregn.png[]
+. *Filtre* – Velg miljø og tidsrom, og søk på transaksjons-ID, Sak ID, PEN person ID, tjeneste eller virkningsdato. Se <<Filtrere i logviewer>>.
+. *Transaksjoner* – Request og response fra samme kall vises på én rad. Raden er gul hvis kontrollen feilet eller HTTP-statusen ikke er 200, og rød ved feil i tjenesten (HTTP-status 500 eller høyere). Klikk på en rad for å se detaljer.
+. *Åpne i beregn* – Åpner beregningen i Beregn pensjon i en ny fane. Miljøet fra logviewer blir valgt automatisk.
+. *Oversikt, JSON og XML* – _Oversikt_ viser metadata for request og response. Under _JSON_ og _XML_ kan du lese, kopiere og laste ned selve meldingene.
+. *Gå til transaksjon* – Lim inn en transaksjons-ID for å hoppe rett til den (hurtigtast kbd:[⌘+K] eller kbd:[Ctrl+K]).
+. *Kopier lenke* – Kopierer en lenke til akkurat det du ser på nå, med filtre, tidsrom og valgt rad. Mottakeren får de samme radene, også senere.
 
-Ved å gå inn på applikasjonen via denne knappen er det ikke behov for å velge miljø, da dette videreføres fra logvieweren.
-Ved behov har du også mulighet til å velge hvilken sats du vil kjøre forespørselen med. Hvis ingen er valgt, velges sats som ligger i valgt miljø.
+Bruk kbd:[J]/kbd:[K] eller piltastene for å flytte mellom radene, og kbd:[Esc] for å lukke detaljpanelet. Slå på *Live* over tabellen for å oppdatere listen automatisk hvert 10. sekund, eller trykk *Oppdater*.
 
-=== Søkefunksjonalitet i logviewer
+=== Filtrere i logviewer
 
-image::logviewer-søk.PNG[]
-[%hardbreaks]
-. *Response* - Styrer hvorvidt det vises response. Fjern avhuking om det er kun nødvendig å se forespørsler.
-Vises som standard.
-. *Dolly/Orkestratoren* - Styrer hvorvidt det vises transaksjoner gjort gjennom Dolly og Orkestratoren.
-Skjules som standard.
-. *Miljø* - Styrer hvilket miljø det hentes log fra (default: Q2).
-. *TransaksjonsId* - Det blir som regel gjort kall til flere forskjellige tjenester.
-For å få filtrert ut alle som tilhører en bestemt kallrekke bruker man TransactionId. Denne id'en finner man som regel i logs.adeo.no.
-. *Metadata* - Her er det mulig å fylle inn både saksid og penpersonid.
-Førstnevnte er mer relevant for testing. FNR kan ikke brukes.
-. *Dato* - Hvis man ikke har transactionid, saksid eller penpersonid så er det mulig å filtrere etter dato og tidspunkt.
-Her er det viktig å være så presis som mulig (+/- 10m) for å få korrekt resultat.
+image::logviewer-filtre.png[Filterpanelet i logviewer,width=300]
 
-IMPORTANT: Merk at innslag i loggen slettes etter 90 dager. Dersom man ønsker å spare på et innslag utover dette antall dager må loggen lastes ned lokalt. Trykk JSON-ikonet under JSON-fanen..
+. *Miljø* – Hvilket miljø du henter logg fra. _Alle_ viser alle miljøene samlet.
+. *Tidsrom* – De siste 15 minuttene, 30 minuttene, timen eller 24 timene. Velg _Egen_ for å angi fra- og til-tidspunkt selv.
+. *Transaction ID* – Det gjøres som regel kall til flere tjenester i samme kallkjede. Med transaksjons-ID-en finner du alle kallene som hører sammen. Du finner ID-en som regel i applikasjonsloggene.
+. *Sak ID, PEN person ID, Tjeneste og Virk* – Søk direkte på sak, person, tjeneste (for eksempel `beregn/alderspensjon`) eller virkningsdato. Fødselsnummer kan ikke brukes.
+. *Flere filtre* – Søk også på ClassName, satstabell, konsument, HTTP-status og om kontrollen var OK.
+. *Vis Dolly og Orkestratoren* – Tar med kall fra Dolly og Orkestratoren. Disse er skjult som standard.
 
+Søket oppdateres mens du skriver. Aktive filtre vises som merkelapper over tabellen og kan fjernes der. *Nullstill* fjerner alle filtrene.
 
-== Kjør beregning av pensjon
+IMPORTANT: Logginnslag slettes etter 10 dager i produksjon og 60 dager i test (dev). Vil du ta vare på et innslag lenger, må du laste ned JSON-en fra _JSON_-fanen i detaljpanelet.
 
-image::beregnpensjon.PNG[]
-[%hardbreaks]
-. *Velg miljø* - Velg det miljø du ønsker å gjennomføre beregningen i. Typiske valg her er å bruke Q0 for prodlikt eller testmiljøene Q1,Q2 eller Q5.
-. *Sats fra miljø* - Dersom man ønsker å gjennomføre beregningen på en spesiell sats kan man overstyre satstabellen. Se https://pensjon-regler-satsviewer.intern.dev.nav.no/[Satsoversikten] for detaljer på satsene. Bruk valget _Sats fra miljø_ for å benytte eksisterende sats i miljøet.
-. *Vis regel-logg* - Dersom man ønsker å se regel-loggen fra pensjon-regler så trykk på denne og loggen vil vises i et modalt vindu.
+== Åpne en beregning uten logviewer
 
-IMPORTANT: Om det ikke finnes noen regel-logg vil knappen være "slukket".
+Hvis du allerede har logg-ID-en, kan du åpne Beregn pensjon direkte og lime den inn på startsiden. Du kan også legge logg-ID-en rett i adressen, for eksempel `…/123456`.
 
-En ny beregning gjennomføres og vises automatisk hvergang etter valg.
+image::beregn-start.png[Startsiden i Beregn pensjon]
 
-IMPORTANT: Hvis du har valgt en response (grå linjer) fra logviewer vil ikke endringer i miljø eller sats påvirke beregning. I slike tilfeller ser man kun på det resultat som ble produsert akkurat på det tidspunktet.
+== Beregn pensjon
+
+image::beregn-oversikt.png[Beregn pensjon med grunnlag og resultat]
+
+. *Miljø* – Miljøet beregningen kjøres i. Se <<Velge miljø og sats>>.
+. *Sats* – Satstabellen beregningen bruker. Standard er _Fra miljø_.
+. *Regel-logg* – Viser loggen fra pensjon-regler for beregningen. Se <<Regel-logg>>.
+. *Bruksanvisning* – Åpner denne siden i en ny fane.
+. *Fargetema* – Velg _Følg system_, _Lyst_ eller _Mørkt_. Valget huskes til neste gang.
+. *Status og beregning* – Status for beregningen, miljøet den er kjørt i, logg-ID og navnet på forespørselen. Hvis du har byttet miljø, står det også hvilket miljø innslaget opprinnelig ble logget i.
+. *Om saken* – Tjeneste, Sak ID, PEN person ID og virkningsdato. Bruk kopieringsikonet for å kopiere Sak ID eller PEN person ID.
+. *Kjør på nytt* – Kjører den samme beregningen en gang til.
+. *Visning* – _Delt_ viser grunnlag og resultat side om side. _Grunnlag_ og _Resultat_ viser bare den ene delen i full bredde. Valget huskes til neste gang.
+. *Skillelinje* – Dra i linjen for å gjøre grunnlag eller resultat bredere.
+
+Til venstre ser du *Grunnlaget* (det som ble sendt inn til pensjon-regler). Til høyre ser du *Resultatet* og satstabellen som ble brukt.
+
+=== Velge miljø og sats
+
+[cols="1a,1a",frame=none,grid=none]
+|===
+| image::beregn-miljo.png[Menyen for miljø,width=420]
+| image::beregn-sats.png[Menyen for satstabell,width=420]
+|===
+
+I test kan du velge mellom Q0 (lik produksjon) og testmiljøene Q1, Q2 og Q5. I produksjon kan du velge mellom PROD og Verifisering. _Lokal_ kjører beregningen mot pensjon-regler på din egen maskin (`localhost:8080`).
+
+Vil du kjøre beregningen med en bestemt sats, velger du satstabellen i *Sats*-menyen. Se https://pensjon-regler-satsviewer.intern.dev.nav.no/[Satsoversikten] for detaljer om satsene. Velg _Sats fra miljø_ for å bruke satsen som gjelder i miljøet.
+
+Beregningen kjøres automatisk på nytt hver gang du bytter miljø eller sats.
+
+IMPORTANT: Åpner du et innslag som bare har en response, viser Beregn pensjon resultatet slik det ble lagret. Da påvirker ikke valg av miljø eller sats resultatet. Vanligvis åpner logviewer requesten, og da kjøres beregningen på nytt.
+
+=== Lese grunnlag og resultat
+
+Grunnlag og resultat er delt inn i faner. Noen faner har underfaner, enten i en rad øverst eller i en liste på venstre side.
+
+image::beregn-tabell.png[Tabell med åpen beskrivelse]
+
+* Tabeller med to kolonner viser feltnavn til venstre og verdi til høyre. Andre tabeller har overskrifter i første rad. En siste rad med fet skrift er en sumrad.
+* En *blå* verdi med et lite i-ikon har en beskrivelse. Klikk på verdien for å se den.
+* En *oransje* verdi med kalkulatorikon er regnet ut med en formel. Klikk på verdien for å vise utregningen under raden. Du kan ha flere formler åpne samtidig.
+* Et spørsmålstegn ved siden av en verdi gir en kort forklaring når du klikker på det.
+* Tabeller uten innhold (med navn som «Ingen …») vises som én grå linje.
+* Datoer vises som ÅÅÅÅ-MM-DD.
+
+=== Beregningstre og formler
+
+Mange beregninger har et *beregningstre*, for eksempel under fanen _Beregning Kap 19_ i resultatet. Treet viser hvilke beregninger resultatet består av, som `BER FOLKETRYGD` med underberegningen `AP-BER-FOLKETRYGD`.
+
+image::beregn-tre.png[Beregningstre med en åpen formel]
+
+* Klikk på en node i treet til venstre for å se detaljene for den til høyre. Over overskriften ser du hvor i treet du er.
+* Bruk pilene for å åpne og lukke grener, eller *Åpne alle*/*Lukk alle* for hele treet.
+* Noder merket *IKKE BRUKT* ble vurdert, men ikke brukt i resultatet.
+* En formel vises som et kort med navn, formel og utregning med resultat. Delformler vises under, slik at du kan følge utregningen helt ned.
+
+Noen beregninger viser også en *regelflyt*: et tre med reglene som ble kjørt. Et grønt hake-ikon betyr at regelen ble brukt, og et overstreket ikon betyr at den ikke ble brukt.
+
+=== Regel-logg
+
+image::beregn-regellogg.png[Regel-loggen i et eget vindu]
+
+Klikk *Regel-logg* øverst for å se loggen fra pensjon-regler.
+
+* Skriv i søkefeltet for å vise bare linjene som inneholder teksten. Antall treff vises under søkefeltet.
+* Linjer med feil (FEIL, ERROR eller Exception) er markert med rødt.
+* Bruk *Kopier* eller *Last ned* for å ta vare på loggen (lastes ned som `regel-logg.txt`).
+
+NOTE: Har beregningen ingen regel-logg, er knappen grå.
+
+=== Når beregningen feiler
+
+image::beregn-feil.png[Beregning som har feilet]
+
+Statusen øverst til venstre viser hvordan det gikk:
+
+[cols="1,3"]
+|===
+| *Beregner …* | Beregningen pågår.
+| *Beregnet* | Beregningen er ferdig, og resultatet vises.
+| *Beregning feilet* | pensjon-regler svarte med en feil. Grunnlaget vises fortsatt. Klikk *Vis teknisk feilmelding* for å se hele feilen.
+| *Ingen kontakt* | Beregn pensjon fikk ikke svar fra miljøet. Prøv igjen, eller velg et annet miljø.
+|===
+
+Står det *Fant ikke logginnslaget*, er logg-ID-en feil, eller innslaget er slettet. Innslag slettes etter 10 dager i produksjon og 60 dager i test.

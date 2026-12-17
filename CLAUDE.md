@@ -18,6 +18,7 @@ pnpm --filter pensjon-regler-beregn-frontend dev  # Frontend only (Vite dev serv
 pnpm --filter bff dev                # BFF only (ts-node-dev with hot reload)
 pnpm --filter pensjon-regler-beregn-frontend lint # ESLint with --max-warnings=0
 pnpm dev:mock                        # Frontend only with mock data (no BFF/backend). Try /1234 and /feil
+pnpm --filter pensjon-regler-beregn-frontend asciidoc # Build user guide: src/doc/*.adoc + images → public/doc (commit the output)
 ```
 
 ## Architecture
