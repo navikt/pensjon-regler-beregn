@@ -87,11 +87,11 @@ importers:
         specifier: workspace:*
         version: link:../shared/domain
       '@tanstack/react-query':
-        specifier: ^5.108.8
-        version: 5.108.8(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.108.9
+        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/react-query-devtools':
         specifier: ^5.108.9
-        version: 5.108.9(@tanstack/react-query@5.108.8(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
+        version: 5.108.9(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
       asciidoctor:
         specifier: ^4.4.0
         version: 4.4.0
@@ -108,8 +108,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       react-resizable-panels:
-        specifier: ^4.27.5
-        version: 4.27.5(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^4.27.6
+        version: 4.27.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -883,9 +883,6 @@ packages:
     resolution: {integrity: sha512-DIpUSOhPfQ7u/qfUi/Wgm0wBO56MyBYXGvnlI0NcauDRPqdBUlAZZjW2Dxm92m+k1UWVhKw8YJ4f47+75Aujyw==}
     engines: {node: '>=20'}
 
-  '@tanstack/query-core@5.108.8':
-    resolution: {integrity: sha512-oApytzRNEEVTo+dA+a0vWyhFyQ5ohCo/4en6mSbm6pAdfB1jt2UAlIndfQXdaIyiup9RC8c5kd7UoRzQqQWUkQ==}
-
   '@tanstack/query-core@5.108.9':
     resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
 
@@ -902,8 +899,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/react-query@5.108.8':
-    resolution: {integrity: sha512-SR6awJE2mGumbo3n2qRa77YNYkMAczyeuDPuHPhnXGZNb5V48zEz2w2i9Lk9vXFwqNU6IAuOnkSGC8ytft5erg==}
+  '@tanstack/react-query@5.108.9':
+    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: 19.3.1
@@ -1984,8 +1981,8 @@ packages:
     peerDependencies:
       react: 19.3.1
 
-  react-resizable-panels@4.27.5:
-    resolution: {integrity: sha512-XZ0xHXUgs6DKxnRbcadH5NU8E973mOKn4GK816E3WWRWj3ldKgPJ7cWqhLzuDfVrgsj0lirhkm9S1DrbMk53Lw==}
+  react-resizable-panels@4.27.6:
+    resolution: {integrity: sha512-EDJa5+6wR5PexavRaAfEShP6cJlYLEuWkTQB/Zx/43Z8iRkq7RZFu/qPtgfiewvOGcMTvV/8PFB9AkMQ46e18w==}
     peerDependencies:
       '@types/react': ^18.2.6 || ^19.0.0
       react: 19.3.1
@@ -2961,8 +2958,6 @@ snapshots:
     dependencies:
       remove-accents: 0.5.0
 
-  '@tanstack/query-core@5.108.8': {}
-
   '@tanstack/query-core@5.108.9': {}
 
   '@tanstack/query-devtools@5.108.9':
@@ -2978,17 +2973,17 @@ snapshots:
       solid-transition-group: 0.2.3(solid-js@1.9.21)
       superjson: 2.2.7
 
-  '@tanstack/react-query-devtools@5.108.9(@tanstack/react-query@5.108.8(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)':
+  '@tanstack/react-query-devtools@5.108.9(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-devtools': 5.108.9
-      '@tanstack/react-query': 5.108.8(@types/react@19.3.4)(react@19.3.1)
+      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@tanstack/react-query@5.108.8(@types/react@19.3.4)(react@19.3.1)':
+  '@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.8
+      '@tanstack/query-core': 5.108.9
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
@@ -4016,7 +4011,7 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-resizable-panels@4.27.5(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-resizable-panels@4.27.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
