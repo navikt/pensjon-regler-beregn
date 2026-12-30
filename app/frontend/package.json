@@ -19,7 +19,7 @@
     "@navikt/ds-react": "^8.24.0",
     "@pensjon/domain": "workspace:*",
     "@tanstack/react-query": "^5.108.9",
-    "@tanstack/react-query-devtools": "^5.108.10",
+    "@tanstack/react-query-devtools": "^5.108.11",
     "asciidoctor": "^4.4.0",
     "axios": "^1.23.0",
     "prismjs": "^1.30.0",
