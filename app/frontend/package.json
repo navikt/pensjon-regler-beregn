@@ -19,7 +19,7 @@
     "@navikt/ds-react": "^8.24.0",
     "@pensjon/domain": "workspace:*",
     "@tanstack/react-query": "^5.108.9",
-    "@tanstack/react-query-devtools": "^5.108.11",
+    "@tanstack/react-query-devtools": "^5.109.0",
     "asciidoctor": "^4.4.0",
     "axios": "^1.23.0",
     "prismjs": "^1.30.0",
@@ -41,7 +41,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.78.0",
     "vite": "^8.4.6"
   }
 }
